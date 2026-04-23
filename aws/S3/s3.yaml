@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: s3 bucket - v1
+
+Parameters:
+  Region:
+    Type: String
+    Description: AWS region
+    Default: "ap-southeast-2"
+  BucketName:
+    Type: String
+    Description: Name of the S3 Bucket
+    Default: default-bucket-setup-test
+  Environment:
+    Type: String
+    Description: Deployment environment tag for the bucket
+    Default: dev
+
+Resources:
+  Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref BucketName
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
